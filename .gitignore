@@ -1,0 +1,71 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+*.manifest
+*.spec
+
+# ===== Virtual Environment =====
+venv/
+.venv/
+env/
+ENV/
+
+# ===== PyInstaller =====
+# Build artifacts (compiled agent binary is ~19MB)
+build/
+dist/
+*.spec
+
+# ===== Database =====
+*.db
+*.sqlite3
+instance/
+
+# ===== TLS Certificates & Keys =====
+certs/
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+
+# ===== Flask =====
+instance/
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ===== OS Files =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# ===== Reports (generated output) =====
+reports/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Environment Variables =====
+.env
+.env.*
+
+# ===== Agents / Gemini =====
+.agents/
+.gemini/

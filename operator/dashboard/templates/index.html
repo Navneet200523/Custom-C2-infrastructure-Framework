@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Notification bell -->
+<div class="notif-bar" id="notif-bar">
+  <span class="notif-bell" onclick="toggleNotifPanel()">
+    &#9651; ALERTS <span class="notif-badge" id="notif-badge">0</span>
+  </span>
+</div>
+
+<!-- Notification dropdown -->
+<div class="notif-panel" id="notif-panel" style="display:none">
+  <div class="panel-header">
+    <span>ALERT LOG</span>
+    <button class="btn-sm" onclick="markAllSeen()">MARK ALL READ</button>
+  </div>
+  <div id="notif-list" class="notif-list"></div>
+</div>
+
+<div class="grid">
+
+  <!-- Agents table -->
+  <div class="panel" id="agents-panel">
+    <div class="panel-header">
+      <span>ACTIVE AGENTS</span>
+      <span class="badge" id="agent-count">0</span>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>ID</th><th>HOSTNAME</th><th>IP</th><th>OS</th>
+            <th>USER</th><th>STATUS</th><th>LAST SEEN</th><th>ACTION</th></tr>
+      </thead>
+      <tbody id="agents-body">
+        <tr><td colspan="8" class="empty">Waiting for beacons...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Task queue -->
+  <div class="panel" id="task-panel">
+    <div class="panel-header"><span>QUEUE TASK</span></div>
+    <div class="task-form">
+      <input type="text" id="task-agent-id" placeholder="Agent ID (click SELECT)" class="inp"/>
+      <input type="text" id="task-command"  placeholder="Command e.g. whoami" class="inp"/>
+      <button onclick="queueTask()" class="btn-primary">EXECUTE</button>
+    </div>
+    <div id="task-feedback" class="feedback"></div>
+  </div>
+
+  <!-- Results -->
+  <div class="panel" id="results-panel">
+    <div class="panel-header">
+      <span>TASK RESULTS</span>
+      <input type="text" id="filter-agent" placeholder="Agent ID"
+             class="inp-sm" oninput="loadResults(this.value)"/>
+    </div>
+    <div id="results-body" class="results-list">
+      <p class="empty">Select an agent to view results</p>
+    </div>
+  </div>
+
+  <!-- File Browser -->
+  <div class="panel" id="file-panel">
+    <div class="panel-header"><span>FILE BROWSER</span></div>
+    <div class="task-form">
+      <input type="text" id="file-agent-id"  placeholder="Agent ID" class="inp"/>
+      <input type="text" id="file-path"      placeholder="Remote path e.g. /etc/passwd" class="inp"/>
+      <button onclick="requestFile()" class="btn-primary">REQUEST FILE</button>
+    </div>
+    <div id="file-feedback" class="feedback"></div>
+    <div id="file-list" class="results-list">
+      <p class="empty">No files requested yet</p>
+    </div>
+  </div>
+
+  <!-- Network Map -->
+  <div class="panel" id="map-panel">
+    <div class="panel-header"><span>AGENT NETWORK MAP</span></div>
+    <svg id="network-svg" width="100%" height="340"></svg>
+  </div>
+
+  <!-- MITRE heatmap -->
+  <div class="panel" id="mitre-panel">
+    <div class="panel-header"><span>MITRE ATT&CK COVERAGE</span></div>
+    <div id="mitre-heatmap" class="heatmap"></div>
+  </div>
+
+</div>
+{% endblock %}
